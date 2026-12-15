@@ -1,4 +1,8 @@
 ﻿# Healthcare Prescription
 
-Local-only repository. No Git remote is configured.
+Healthcare prescription service.
+
+GitHub remote:
+
+`https://github.com/Architect-Sphere/healthcare-prescription.git`
 
