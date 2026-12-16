@@ -101,6 +101,10 @@ app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
 
+app.MapGet("/health/live", () => Results.Ok(new { status = "live" })).AllowAnonymous();
+app.MapGet("/health/ready", async (PrescriptionDbContext database, CancellationToken cancellationToken) =>
+    await database.Database.CanConnectAsync(cancellationToken) ? Results.Ok() : Results.StatusCode(503)).AllowAnonymous();
+
 app.MapControllers();
 
 app.Run();
